@@ -63,18 +63,18 @@
   #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
   /* ---------- Fenêtre principale ---------- */
- .window {
-  position: relative;
-  width: min(1180px, 100%);
-  aspect-ratio: 16 / 10;
-  max-height: 92vh;
-  border-radius: 12px;
-  overflow: hidden;
-  background-image: url("images/BACKGROUND/windows_xpAEC.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.06);
+  .window {
+    position: relative;
+    width: min(1180px, 100%);
+    aspect-ratio: 16 / 10;
+    max-height: 92vh;
+    border-radius: 12px;
+    overflow: hidden;
+    background-image: url("images/BACKGROUND/windows_xpAEC.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.06);
   }
 
   .menubar {
@@ -220,14 +220,15 @@
   }
 
   /* tailles variées selon la fenêtre */
-  #win-gif       { width: min(620px, 92vw); }
-  #win-flag      { width: min(860px, 92vw); }
-  #win-cv        { width: min(780px, 92vw); }
-  #win-news      { width: min(560px, 92vw); }
-  #win-archive   { width: min(680px, 92vw); }
-  #win-projects  { width: min(940px, 92vw); }
-  #win-contact   { width: min(420px, 92vw); }
-  #win-gallery   { width: min(420px, 92vw); }
+  #win-gif          { width: min(620px, 92vw); }
+  #win-flag         { width: min(860px, 92vw); }
+  #win-cv           { width: min(780px, 92vw); }
+  #win-news         { width: min(560px, 92vw); }
+  #win-archive      { width: min(680px, 92vw); }
+  #win-projects     { width: min(940px, 92vw); }
+  #win-projects-list{ width: min(940px, 92vw); }
+  #win-contact      { width: min(420px, 92vw); }
+  #win-gallery      { width: min(620px, 92vw); }
 
   /* barre de titre translucide type macOS */
   .titlebar {
@@ -319,6 +320,31 @@
     text-align: center;
   }
 
+  /* cartes cliquables de la liste de projets */
+  .proj-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    text-align: center;
+    transition: transform .18s ease;
+  }
+  .proj-card:hover { transform: translateY(-4px); }
+  .proj-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #eee;
+    display: block;
+  }
+  .proj-card span { font-size: 11px; color: var(--muted); }
+
   .win-body video {
     display: block;
     width: 100%;
@@ -378,7 +404,7 @@
       <img src="images/LOGOS/plx_boite.png" alt="">
       <span>Archive</span>
     </button>
-    <button class="icon i-projects" data-open="win-projects">
+    <button class="icon i-projects" data-open="win-projects-list">
       <img src="images/LOGOS/plx_trombone.png" alt="">
       <span>Projects</span>
     </button>
@@ -390,7 +416,7 @@
       <img src="images/LOGOS/pxl_tel.png" alt="">
       <span>Contact</span>
     </button>
-     <button class="icon i-gallery" data-open="videos/GIFS/turn.tic_tac.mov">
+    <button class="icon i-gallery" data-open="win-gallery">
       <img src="images/LOGOS/pxl_gallery.png" alt="">
       <span>Gallery ↗</span>
     </button>
@@ -414,8 +440,18 @@
       <span class="title">SSS.bld</span>
     </div>
     <div class="win-body">
-      <video autoplay loop playsinline> 
-      <video src="video/BLENDER/01.mp4"> </video>
+      <video src="video/BLENDER/01.mp4" autoplay loop muted playsinline></video>
+    </div>
+  </dialog>
+
+  <!-- Fenêtre Gallery -->
+  <dialog id="win-gallery" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">Gallery</span>
+    </div>
+    <div class="win-body">
+      <video src="videos/GIFS/turn.tic_tac.mov" autoplay loop muted playsinline></video>
     </div>
   </dialog>
 
@@ -432,7 +468,7 @@
           20 Charles Rou street<br>
           Nevers city, 58 000, FRANCE<br>
           +33 7 49 54 67 75<br><br>
-          theoaoudiagraphicorp@gmail.com<br>
+          <a href="mailto:theoaoudiagraphicorp@gmail.com">theoaoudiagraphicorp@gmail.com</a><br>
           @super.mystik
         </p>
 
@@ -490,27 +526,24 @@
     </div>
   </dialog>
 
-  <!-- Fenêtre Projects -->
+  <!-- Fenêtre liste des projets -->
+  <dialog id="win-projects-list" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">Projects</span>
+    </div>
+    <div class="win-body">
+      <div class="project-grid" id="proj-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- Fenêtre détail projet (remplie par le JS) -->
   <dialog id="win-projects" class="mac-window">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
-      <span class="title">Selected Work</span>
+      <span class="title" id="proj-title">Selected Work</span>
     </div>
-    <div class="win-body">
-      <div class="about-grid">
-        <h4>01 &nbsp;Project Name</h4>
-        <p>Vivamus sed sapien<br><em>March 2047</em></p>
-        <p>Praesent bibendum a elit non efficitur. Etiam et velit vitae quam aliquet fermentum. Quisque sit amet nulla dictum, cursus erat a, tempus est. Sed laoreet, magna eget mattis tincidunt.</p>
-      </div>
-      <div class="project-grid">
-        <figure><img src="images/LOGOS/ordi png1.png" alt=""><figcaption>Image 1</figcaption></figure>
-        <figure><img src="images/LOGOS/ordi png1.png" alt=""><figcaption>Image 2</figcaption></figure>
-        <figure><img src="images/LOGOS/ordi png1.png" alt=""><figcaption>Image 3</figcaption></figure>
-        <figure><img src="images/LOGOS/ordi png1.png" alt=""><figcaption>Image 4</figcaption></figure>
-        <figure><img src="images/LOGOS/ordi png1.png" alt=""><figcaption>Image 5</figcaption></figure>
-        <figure><img src="images/LOGOS/ordi png1.png" alt=""><figcaption>Image 6</figcaption></figure>
-      </div>
-    </div>
+    <div class="win-body" id="proj-body"></div>
   </dialog>
 
   <!-- Fenêtre Contact -->
@@ -521,7 +554,7 @@
     </div>
     <div class="win-body">
       <p style="font-size:13px;">
-        <a href="mailto:theoaoudiagraphicorp@mail.com">theoaoudiagraphicorp@gmail.com</a>
+        <a href="mailto:theoaoudiagraphicorp@gmail.com">theoaoudiagraphicorp@gmail.com</a>
       </p>
     </div>
   </dialog>
@@ -540,7 +573,7 @@ function majHorloge() {
     `${g("weekday")} ${g("month")} ${g("day")}  ${g("hour")}:${g("minute")} ${g("dayPeriod")}`;
 }
 majHorloge();
-setInterval(majHorloge, 30000);
+setInterval(majHorloge, 1000);
 
 /* --- Splash en fondu --- */
 window.addEventListener("load", () => {
@@ -548,7 +581,51 @@ window.addEventListener("load", () => {
   setTimeout(() => splash.classList.add("hidden"), 1200);
 });
 
-/* --- Ouverture / fermeture des fenêtres --- */
+/* --- Données des projets --- */
+const PROJECTS = {
+  1: {
+    title: "Project Name",
+    date: "March 2047",
+    desc: "Praesent bibendum a elit non efficitur. Etiam et velit vitae quam aliquet fermentum. Quisque sit amet nulla dictum, cursus erat a, tempus est. Sed laoreet, magna eget mattis tincidunt.",
+    images: [
+      "images/LOGOS/ordi png1.png",
+      "images/LOGOS/ordi png1.png",
+      "images/LOGOS/ordi png1.png",
+      "images/LOGOS/ordi png1.png",
+      "images/LOGOS/ordi png1.png",
+      "images/LOGOS/ordi png1.png"
+    ]
+  },
+  2: {
+    title: "Project Two",
+    date: "June 2046",
+    desc: "Quisque sit amet nulla dictum, cursus erat a, tempus est. Sed laoreet, magna eget mattis tincidunt.",
+    images: [
+      "images/LOGOS/ordi png1.png",
+      "images/LOGOS/ordi png1.png"
+    ]
+  },
+  3: {
+    title: "Project Three",
+    date: "January 2045",
+    desc: "Sed laoreet, magna eget mattis tincidunt. Praesent bibendum a elit non efficitur.",
+    images: [
+      "images/LOGOS/ordi png1.png"
+    ]
+  }
+};
+
+/* --- Construction de la grille de projets --- */
+const grid = document.getElementById("proj-grid");
+Object.entries(PROJECTS).forEach(([id, p]) => {
+  const btn = document.createElement("button");
+  btn.className = "proj-card";
+  btn.dataset.project = id;
+  btn.innerHTML = `<img src="${p.images[0]}" alt=""><span>${p.title}</span>`;
+  grid.appendChild(btn);
+});
+
+/* --- Ouverture des fenêtres --- */
 document.querySelectorAll("[data-open]").forEach(btn => {
   btn.addEventListener("click", () => {
     const dlg = document.getElementById(btn.dataset.open);
@@ -556,12 +633,37 @@ document.querySelectorAll("[data-open]").forEach(btn => {
   });
 });
 
-/* clic sur le fond pour fermer */
+/* --- Clic sur une carte projet : ouvre le détail --- */
+const projList = document.getElementById("win-projects-list");
+const projDetail = document.getElementById("win-projects");
+const projTitle = document.getElementById("proj-title");
+const projBody = document.getElementById("proj-body");
+
+grid.addEventListener("click", e => {
+  const card = e.target.closest(".proj-card");
+  if (!card) return;
+  const p = PROJECTS[card.dataset.project];
+  projTitle.textContent = p.title;
+  projBody.innerHTML = `
+    <div class="about-grid">
+      <h4>${p.title}</h4>
+      <p>${p.date}</p>
+      <h4>Description</h4>
+      <p>${p.desc}</p>
+    </div>
+    <div class="project-grid">
+      ${p.images.map(src => `<figure><img src="${src}" alt=""><figcaption></figcaption></figure>`).join("")}
+    </div>
+  `;
+  projList.close();
+  projDetail.showModal();
+});
+
+/* --- Fermeture au clic sur le fond + pastille rouge --- */
 document.querySelectorAll("dialog.mac-window").forEach(dlg => {
   dlg.addEventListener("click", e => {
     if (e.target === dlg) dlg.close();
   });
-  /* la pastille rouge ferme la fenêtre */
   const red = dlg.querySelector(".dots i");
   if (red) red.addEventListener("click", () => dlg.close());
 });
