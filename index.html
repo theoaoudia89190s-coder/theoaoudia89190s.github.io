@@ -167,6 +167,7 @@
 
   /* ---------- Fenêtres modales style macOS ---------- */
   dialog.mac-window {
+    display: none;
     border: none;
     padding: 0;
     width: min(760px, 92vw);
@@ -176,13 +177,19 @@
     background: var(--win-bg);
     color: var(--text);
     box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.08);
+  }
+  dialog.mac-window[open] {
     display: flex;
     flex-direction: column;
+    position: fixed;
+    inset: 0;
+    margin: auto;
   }
   dialog.mac-window::backdrop {
     background: rgba(0,0,0,.45);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
+  }
   }
 
   .titlebar {
