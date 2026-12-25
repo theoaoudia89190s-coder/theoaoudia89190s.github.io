@@ -1,300 +1,570 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mon Bureau XP</title>
-<link rel="icon" type="image/png" href="image/LOGOS/pxl_plumbob.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PORTFOLIOO</title>
+<link rel="icon" type="image/png" href="images/LOGOS/pxl_plumbob.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html, body {
-    height: 100%;
-    overflow-y: auto;
-    overflow-x: hidden;
-    font-family: Tahoma, "Segoe UI", sans-serif;
-    scrollbar-color: #3a6ea5 #c0c0c0;
-  }
-  body::-webkit-scrollbar { width: 16px; }
-  body::-webkit-scrollbar-track { background: #c0c0c0; }
-  body::-webkit-scrollbar-thumb {
-    background: #3a6ea5;
-    border: 2px solid #c0c0c0;
-    border-radius: 8px;
+  :root {
+    --win-bg: #ffffff;
+    --win-radius: 16px;
+    --titlebar-h: 40px;
+    --dot-red: #ff5f57;
+    --dot-yellow: #febc2e;
+    --dot-green: #28c840;
+    --text: #1b1b1b;
+    --muted: #6b6b6b;
   }
 
-  /* ===== FOND DE BUREAU ===== */
-  .desktop {
-    position: relative;
+  html, body { height: 100%; }
+
+  body {
     min-height: 100vh;
-    padding: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-image: url("image/BACKGROUND/windows_xpAEC.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    padding: 24px;
+    background: #1C1C1C;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: var(--text);
   }
 
-  /* ===== ICONES BUREAU ===== */
-  .desktop-icons {
-    position: absolute;
-    top: 24px;
-    left: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    z-index: 5;
-  }
-  .desktop-icon {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    width: 84px;
-    padding: 6px;
-    border-radius: 6px;
-    cursor: pointer;
-    color: #fff;
-    font-size: 12px;
-    text-align: center;
-    text-shadow: 1px 1px 2px rgba(0,0,0,.8);
-    user-select: none;
-    transition: background .15s;
-  }
-  .desktop-icon:hover { background: rgba(255,255,255,.18); }
-  .desktop-icon img {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
-    pointer-events: none;
-  }
-
-  /* ===== FENETRE ===== */
-  .window {
-    position: relative;
-    width: min(1180px, 100%);
-    aspect-ratio: 16 / 10;
-    max-height: 92vh;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #000;
-    box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.06);
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-  }
-  .window.hidden { display: none; }
-
-  .title-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 10px;
-    background: linear-gradient(180deg, #2f6fd0 0%, #1c4fa8 100%);
-    color: #fff;
-    font-size: 13px;
-    font-weight: bold;
-    flex-shrink: 0;
-  }
-  .title-bar img { width: 16px; height: 16px; object-fit: contain; }
-  .title-bar .spacer { flex: 1; }
-  .title-bar .btn {
-    width: 22px;
-    height: 22px;
-    border: 1px solid rgba(255,255,255,.5);
-    border-radius: 4px;
-    background: rgba(255,255,255,.15);
-    color: #fff;
-    font-size: 12px;
-    line-height: 1;
-    cursor: pointer;
-  }
-  .title-bar .btn:hover { background: rgba(255,255,255,.3); }
-
-  .window-body {
-    flex: 1;
-    position: relative;
-    overflow: hidden;
-  }
-
-  /* ===== VIDEO ===== */
-  .xp-video {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* ===== GALERIE PROJETS ===== */
-  .gallery-overlay {
+  /* ---------- Écran d'accueil (fondu, typo pixel) ---------- */
+  #splash {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(0,0,0,.85);
-    display: grid;
-    place-items: center;
-    padding: 24px;
-    animation: fadeIn .25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #111;
+    color: #fff;
+    font-family: "VT323", monospace;
+    font-size: 40px;
+    letter-spacing: 1px;
+    transition: opacity .9s ease, visibility .9s ease;
   }
-  .gallery-overlay.hidden { display: none; }
-
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    width: min(900px, 90vw);
+  #splash small {
+    font-family: "VT323", monospace;
+    font-size: 16px;
+    letter-spacing: 3px;
+    opacity: .55;
+    text-transform: uppercase;
   }
-  .gallery-grid img {
+  #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  /* ---------- Fenêtre principale ---------- */
+ .window {
+  position: relative;
+  width: min(1180px, 100%);
+  aspect-ratio: 16 / 10;
+  max-height: 92vh;
+  border-radius: 12px;
+  overflow: hidden;
+  background-image: url("images/BACKGROUND/windows_xpAEC.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.06);
+  }
+
+  .menubar {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 5;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0 14px;
+    font-size: 12px;
+    color: #f2f2f2;
+    background: rgba(20,20,20,.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    user-select: none;
+  }
+  .menubar .brand { font-weight: 600; letter-spacing: .2px; }
+  .menubar .spacer { margin-left: auto; opacity: .9; }
+
+  /* ---------- Scène ---------- */
+  .scene {
+    position: absolute;
+    inset: 0;
+    background-image: url("fond.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+  .scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.05) 40%, rgba(0,0,0,.22));
+  }
+
+  /* ---------- Post-it ---------- */
+  .note {
+    position: absolute;
+    z-index: 3;
+    top: 11%;
+    left: 7%;
+    width: 210px;
+    padding: 14px 16px;
+    background: #fdf06a;
+    color: #1b1b1b;
+    font-size: 11px;
+    line-height: 1.5;
+    box-shadow: 0 6px 18px rgba(0,0,0,.28);
+    transform: rotate(-0.6deg);
+  }
+  .note strong { display: block; font-weight: 700; letter-spacing: .4px; margin-bottom: 6px; }
+
+  /* ---------- Avatar ---------- */
+  .avatar {
+    position: absolute;
+    z-index: 3;
+    top: 4%;
+    right: 4%;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: #cfe4f7 url("images/LOGOS/cri.jpg") center/cover no-repeat;
+    box-shadow: 0 4px 14px rgba(0,0,0,.35);
+  }
+
+  /* ---------- Icônes ---------- */
+  .icon {
+    position: absolute;
+    z-index: 3;
+    display: block;
+    width: 82px;
+    text-align: center;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    transition: transform .18s ease;
+  }
+  .icon:hover { transform: translateY(-4px) scale(1.04); }
+
+  .icon img {
+    display: block;
+    width: 82px;
+    height: auto;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,.35));
+  }
+  .icon span {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,.85);
+  }
+
+  .i-flag       { top: 27%; left: 21%; }
+  .i-gif        { top: 21%; left: 61%; }
+  .i-cv         { top: 41%; left: 47%; }
+  .i-news       { top: 39%; left: 87%; }
+  .i-archive    { top: 51%; left: 74%; }
+  .i-projects   { top: 59%; left: 43%; }
+  .i-instagram  { top: 69%; left: 19%; }
+  .i-contact    { top: 75%; left: 59%; }
+  .i-gallery    { top: 83%; left: 86%; }
+
+  /* ---------- Fenêtres modales style macOS récent ---------- */
+  dialog.mac-window {
+    display: none;
+    border: none;
+    padding: 0;
+    width: min(780px, 92vw);
+    max-height: 86vh;
+    border-radius: var(--win-radius);
+    overflow: hidden;
+    background: var(--win-bg);
+    color: var(--text);
+    box-shadow:
+      0 40px 100px rgba(0,0,0,.55),
+      0 10px 30px rgba(0,0,0,.25),
+      0 0 0 1px rgba(0,0,0,.10),
+      inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  dialog.mac-window[open] {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    animation: win-in .22s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes win-in {
+    from { opacity: 0; transform: scale(.96) translateY(8px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  dialog.mac-window::backdrop {
+    background: rgba(0,0,0,.35);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  }
+
+  /* tailles variées selon la fenêtre */
+  #win-gif       { width: min(620px, 92vw); }
+  #win-flag      { width: min(860px, 92vw); }
+  #win-cv        { width: min(780px, 92vw); }
+  #win-news      { width: min(560px, 92vw); }
+  #win-archive   { width: min(680px, 92vw); }
+  #win-projects  { width: min(940px, 92vw); }
+  #win-contact   { width: min(420px, 92vw); }
+  #win-gallery   { width: min(420px, 92vw); }
+
+  /* barre de titre translucide type macOS */
+  .titlebar {
+    flex: 0 0 auto;
+    height: var(--titlebar-h);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    background: rgba(246,246,246,.72);
+    backdrop-filter: blur(24px) saturate(1.6);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    border-bottom: 1px solid rgba(0,0,0,.08);
+    user-select: none;
+  }
+  .dots { display: flex; gap: 8px; }
+  .dots i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: block;
+    box-shadow: inset 0 0 0 .5px rgba(0,0,0,.15);
+  }
+  .dots i:nth-child(1) { background: var(--dot-red); cursor: pointer; transition: background .15s ease; }
+  .dots i:nth-child(1):hover { background: #d93b34; }
+  .dots i:nth-child(2) { background: var(--dot-yellow); }
+  .dots i:nth-child(3) { background: var(--dot-green); }
+
+  .titlebar .title {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+    margin-right: 44px;
+  }
+
+  .win-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 28px 32px 36px;
+    background: #fff;
+  }
+
+  /* contenu type "About me" */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 28px 40px;
+  }
+  .about-grid h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #222;
+  }
+  .about-grid p,
+  .about-grid li {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #333;
+  }
+  .about-grid ul { list-style: none; }
+  .about-grid li + li { margin-top: 14px; }
+  .about-grid em { font-style: italic; }
+
+  /* grille de projets / expérimentations */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 22px 18px;
+    margin-top: 24px;
+  }
+  .project-grid figure {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .project-grid img {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: transform .2s ease, box-shadow .2s ease;
-    box-shadow: 0 4px 16px rgba(0,0,0,.5);
+    background: #eee;
+    border-radius: 6px;
+    display: block;
   }
-  .gallery-grid img:hover {
-    transform: scale(1.05);
-    box-shadow: 0 8px 28px rgba(0,0,0,.7);
+  .project-grid figcaption {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
   }
 
-  .gallery-close {
-    position: absolute;
-    top: 20px;
-    right: 24px;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: none;
-    background: rgba(255,255,255,.15);
-    color: #fff;
-    font-size: 18px;
-    cursor: pointer;
+  .win-body video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background: #000;
   }
-  .gallery-close:hover { background: rgba(255,255,255,.3); }
 
   @media (max-width: 720px) {
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-    .desktop-icons { position: static; flex-direction: row; flex-wrap: wrap; justify-content: center; }
-    .desktop { flex-direction: column; gap: 24px; }
+    .window { aspect-ratio: 3 / 4; }
+    .note { width: 150px; font-size: 10px; }
+    .icon, .icon img { width: 56px; }
+    .icon span { font-size: 10px; }
+    .about-grid { grid-template-columns: 1fr; gap: 18px; }
+    .win-body { padding: 20px 18px 28px; }
   }
 </style>
 </head>
 <body>
 
-<div class="desktop">
+  <div id="splash">Super.mystik.no_corp<small>loading…</small></div>
 
-  <!-- ICONES DU BUREAU -->
-  <div class="desktop-icons">
-    <div class="desktop-icon" data-open="projects">
-      <img src="image/ICONS/projects.png" alt="">
+  <div class="window">
+    <div class="menubar">
+      <span class="brand">Super.mystik.no_corp</span>
+      <span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Go</span><span>Help</span>
+      <span class="spacer" id="clock">Tuesday December 22</span>
+    </div>
+
+    <div class="scene"></div>
+
+    <div class="note">
+      <strong>HELLO</strong>
+     Thanks for being where first //.//
+     I will be happy if you like this style as well ! &lt;3
+    </div>
+
+    <div class="avatar"></div>
+
+    <button class="icon i-gif" data-open="win-gif">
+      <img src="images/LOGOS/pxl_horloge.png" alt="">
+      <span>tic_tac.gif ↗</span>
+    </button>
+    <button class="icon i-flag" data-open="win-flag">
+      <img src="images/LOGOS/pxl_plumbob.png" alt="">
+      <span>SSS.bld</span>
+    </button>
+    <button class="icon i-cv" data-open="win-cv">
+      <img src="images/LOGOS/pxl_ordi.png" alt="">
+      <span>CV_2000 ↗</span>
+    </button>
+    <button class="icon i-news" data-open="win-news">
+      <img src="images/LOGOS/pxl_boom.png" alt="">
+      <span>News</span>
+    </button>
+    <button class="icon i-archive" data-open="win-archive">
+      <img src="images/LOGOS/plx_boite.png" alt="">
+      <span>Archive</span>
+    </button>
+    <button class="icon i-projects" data-open="win-projects">
+      <img src="images/LOGOS/plx_trombone.png" alt="">
       <span>Projects</span>
-    </div>
-    <div class="desktop-icon" data-open="video">
-      <img src="image/ICONS/video.png" alt="">
-      <span>Vidéo</span>
-    </div>
+    </button>
+    <a class="icon i-instagram" href="https://www.instagram.com/super.mystik/" target="_blank" rel="noopener">
+      <img src="images/LOGOS/pxl_web.png" alt="">
+      <span>Instagram ↗</span>
+    </a>
+    <button class="icon i-contact" data-open="win-contact">
+      <img src="images/LOGOS/pxl_tel.png" alt="">
+      <span>Contact</span>
+    </button>
+     <button class="icon i-gallery" data-open="videos/GIFS/turn.tic_tac.mov">
+      <img src="images/LOGOS/pxl_gallery.png" alt="">
+      <span>Gallery ↗</span>
+    </button>
   </div>
 
-  <!-- FENETRE PRINCIPALE -->
-  <div class="window" id="main-window">
-    <div class="title-bar">
-      <img src="image/ICONS/logo-xp.png" alt="">
-      <span>Mon Bureau</span>
-      <div class="spacer"></div>
-      <button class="btn" title="Réduire">_</button>
-      <button class="btn" title="Agrandir">□</button>
-      <button class="btn" title="Fermer">×</button>
+  <!-- Fenêtre GIF -->
+  <dialog id="win-gif" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">tic_tac.gif</span>
     </div>
-    <div class="window-body">
-      <video class="xp-video" autoplay muted loop playsinline preload="metadata">
-        <source src="image/VIDEOS/intro.mp4" type="video/mp4">
-      </video>
+    <div class="win-body">
+      <video src="videos/GIFS/turn.tic_tac.mov" autoplay loop muted playsinline></video>
     </div>
-  </div>
+  </dialog>
 
-  <!-- FENETRE PROJETS -->
-  <div class="window hidden" id="projects-window">
-    <div class="title-bar">
-      <img src="image/ICONS/logo-xp.png" alt="">
-      <span>Projects</span>
-      <div class="spacer"></div>
-      <button class="btn" title="Réduire">_</button>
-      <button class="btn" title="Agrandir">□</button>
-      <button class="btn" id="close-projects" title="Fermer">×</button>
+  <!-- Fenêtre Flag -->
+  <dialog id="win-flag" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">SSS.bld</span>
     </div>
-    <div class="window-body">
-      <video class="xp-video" autoplay muted loop playsinline preload="metadata">
-        <source src="image/VIDEOS/projects.mp4" type="video/mp4">
-      </video>
+    <div class="win-body">
+      <video autoplay loop playsinline> 
+      <video src="video/BLENDER/01.mp4"> </video>
     </div>
-  </div>
+  </dialog>
 
-</div>
+  <!-- Fenêtre About / CV -->
+  <dialog id="win-cv" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">About me</span>
+    </div>
+    <div class="win-body">
+      <div class="about-grid">
+        <h4>Contact</h4>
+        <p>
+          20 Charles Rou street<br>
+          Nevers city, 58 000, FRANCE<br>
+          +33 7 49 54 67 75<br><br>
+          theoaoudiagraphicorp@gmail.com<br>
+          @super.mystik
+        </p>
 
-<!-- GALERIE 5 PHOTOS -->
-<div class="gallery-overlay hidden" id="projects-gallery">
-  <button class="gallery-close" id="gallery-close" title="Fermer">×</button>
-  <div class="gallery-grid">
-    <img src="image/PROJECTS/p1.jpg" alt="">
-    <img src="image/PROJECTS/p2.jpg" alt="">
-    <img src="image/PROJECTS/p3.jpg" alt="">
-    <img src="image/PROJECTS/p4.jpg" alt="">
-    <img src="image/PROJECTS/p5.jpg" alt="">
-  </div>
-</div>
+        <h4>Bio</h4>
+        <p>
+          Cargo® Portfolio is a dolor sit amet, consectetur adipiscing elit.
+          Aliquam fringilla massa massa, sit amet molestie orci suscipit sed.
+          Ut tincidunt eleifend velit sit amet suscipit. Sed a suscipit tortor.
+          Pellentesque vulputate metus a odio sollicitudin pulvinar, in finibus metus.
+          Curabitur vitae odio pretium, volutpat augue efficitur, ullamcorper ante.
+        </p>
+
+        <h4>Awards</h4>
+        <ul>
+          <li><em>Tempus Egestas Nibh Vestibulum</em><br>Facilisis: Ultricies Ornare Ligula<br>2021</li>
+          <li><em>Rhoncus Auctor Ornare</em>; Tincidunt Tristique, Porta Libero<br>2020</li>
+        </ul>
+
+        <h4>Press</h4>
+        <ul>
+          <li><em>'Vestibulum Inceptos Gravida'</em>, Ornare Review, by Tincidunt Nisl<br>2024</li>
+          <li><em>'Ullamcorper Faucibus (Congue) Euismod'</em>; by Ligula Parturient, Bibendum Review Porta Libero<br>2023</li>
+          <li>Dictumst Tristique, Facilisis Magazine, Edition Two, Porta Libero<br>2021</li>
+          <li>Auctor Adipiscing Art Magazine, Porta Libero<br>2020</li>
+          <li>Sollicitudin Ornare Magazine, Porta Libero<br>2020</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Fenêtre News -->
+  <dialog id="win-news" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">News</span>
+    </div>
+    <div class="win-body">
+      <div class="about-grid">
+        <h4>Lorem Ipsum Dolor</h4>
+        <p>Vivamus sed sapien<br>March 2047</p>
+        <h4>Praesent bibendum</h4>
+        <p>Praesent bibendum a elit non efficitur. Etiam et velit vitae quam aliquet fermentum. Quisque sit amet nulla dictum, cursus erat a, tempus est. Sed laoreet, magna eget mattis tincidunt.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Fenêtre Archive -->
+  <dialog id="win-archive" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">Archive</span>
+    </div>
+    <div class="win-body">
+      <p style="font-size:13px;color:#555;">Archiive — contenu à venir.</p>
+    </div>
+  </dialog>
+
+  <!-- Fenêtre Projects -->
+  <dialog id="win-projects" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">Selected Work</span>
+    </div>
+    <div class="win-body">
+      <div class="about-grid">
+        <h4>01 &nbsp;Project Name</h4>
+        <p>Vivamus sed sapien<br><em>March 2047</em></p>
+        <p>Praesent bibendum a elit non efficitur. Etiam et velit vitae quam aliquet fermentum. Quisque sit amet nulla dictum, cursus erat a, tempus est. Sed laoreet, magna eget mattis tincidunt.</p>
+      </div>
+      <div class="project-grid">
+        <figure><img src="images/LOGOS/ordi png1.png" alt=""><figcaption>Image 1</figcaption></figure>
+        <figure><img src="images/LOGOS/ordi png1.png" alt=""><figcaption>Image 2</figcaption></figure>
+        <figure><img src="images/LOGOS/ordi png1.png" alt=""><figcaption>Image 3</figcaption></figure>
+        <figure><img src="images/LOGOS/ordi png1.png" alt=""><figcaption>Image 4</figcaption></figure>
+        <figure><img src="images/LOGOS/ordi png1.png" alt=""><figcaption>Image 5</figcaption></figure>
+        <figure><img src="images/LOGOS/ordi png1.png" alt=""><figcaption>Image 6</figcaption></figure>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Fenêtre Contact -->
+  <dialog id="win-contact" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">Contact</span>
+    </div>
+    <div class="win-body">
+      <p style="font-size:13px;">
+        <a href="mailto:theoaoudiagraphicorp@mail.com">theoaoudiagraphicorp@gmail.com</a>
+      </p>
+    </div>
+  </dialog>
 
 <script>
-  const gallery   = document.getElementById('projects-gallery');
-  const projWin   = document.getElementById('projects-window');
-  const mainWin   = document.getElementById('main-window');
-
-  // Clic sur une icône du bureau
-  document.querySelectorAll('.desktop-icon').forEach(icon => {
-    icon.addEventListener('click', () => {
-      const target = icon.dataset.open;
-      if (target === 'projects') {
-        gallery.classList.remove('hidden');
-      } else if (target === 'video') {
-        mainWin.classList.remove('hidden');
-        projWin.classList.add('hidden');
-      }
-    });
+/* --- Horloge --- */
+function majHorloge() {
+  const fmt = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Paris",
+    weekday: "long", month: "long", day: "numeric",
+    hour: "numeric", minute: "2-digit", hour12: true
   });
+  const p = fmt.formatToParts(new Date());
+  const g = t => p.find(x => x.type === t).value;
+  document.getElementById("clock").textContent =
+    `${g("weekday")} ${g("month")} ${g("day")}  ${g("hour")}:${g("minute")} ${g("dayPeriod")}`;
+}
+majHorloge();
+setInterval(majHorloge, 30000);
 
-  // Clic sur une photo de la galerie -> ouvre la fenêtre projet
-  gallery.addEventListener('click', (e) => {
-    if (e.target.tagName !== 'IMG') return;
-    gallery.classList.add('hidden');
-    projWin.classList.remove('hidden');
-  });
+/* --- Splash en fondu --- */
+window.addEventListener("load", () => {
+  const splash = document.getElementById("splash");
+  setTimeout(() => splash.classList.add("hidden"), 1200);
+});
 
-  // Fermer la galerie
-  document.getElementById('gallery-close').addEventListener('click', (e) => {
-    e.stopPropagation();
-    gallery.classList.add('hidden');
+/* --- Ouverture / fermeture des fenêtres --- */
+document.querySelectorAll("[data-open]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const dlg = document.getElementById(btn.dataset.open);
+    if (dlg) dlg.showModal();
   });
+});
 
-  // Fermer la fenêtre projet
-  document.getElementById('close-projects').addEventListener('click', () => {
-    projWin.classList.add('hidden');
+/* clic sur le fond pour fermer */
+document.querySelectorAll("dialog.mac-window").forEach(dlg => {
+  dlg.addEventListener("click", e => {
+    if (e.target === dlg) dlg.close();
   });
-
-  // Échap ferme galerie / fenêtre projet
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      gallery.classList.add('hidden');
-      projWin.classList.add('hidden');
-    }
-  });
+  /* la pastille rouge ferme la fenêtre */
+  const red = dlg.querySelector(".dots i");
+  if (red) red.addEventListener("click", () => dlg.close());
+});
 </script>
-
 </body>
 </html>
