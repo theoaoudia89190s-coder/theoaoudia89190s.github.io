@@ -576,10 +576,15 @@ majHorloge();
 setInterval(majHorloge, 1000);
 
 /* --- Splash en fondu --- */
-window.addEventListener("load", () => {
+document.addEventListener("DOMContentLoaded", () => {
   const splash = document.getElementById("splash");
   setTimeout(() => splash.classList.add("hidden"), 1200);
 });
+
+/* filet de sécurité : le splash disparaît quoi qu'il arrive */
+setTimeout(() => {
+  document.getElementById("splash").classList.add("hidden");
+}, 4000);
 
 /* --- Données des projets --- */
 const PROJECTS = {
