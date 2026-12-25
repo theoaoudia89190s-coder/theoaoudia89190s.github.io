@@ -7,6 +7,19 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
+  :root {
+    --win-bg: #ffffff;
+    --win-radius: 12px;
+    --titlebar-h: 34px;
+    --dot-red: #ff5f57;
+    --dot-yellow: #febc2e;
+    --dot-green: #28c840;
+    --text: #1b1b1b;
+    --muted: #6b6b6b;
+  }
+
+  html, body { height: 100%; }
+
   body {
     min-height: 100vh;
     display: flex;
@@ -16,14 +29,31 @@
     background: #1C1C1C;
     font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
-    user-select: none;
+    color: var(--text);
   }
 
-  /* ---------- Fenêtre ---------- */
+  /* ---------- Écran d'accueil (fondu) ---------- */
+  #splash {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111;
+    color: #fff;
+    font-size: 28px;
+    letter-spacing: .5px;
+    transition: opacity .9s ease, visibility .9s ease;
+  }
+  #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  /* ---------- Fenêtre principale ---------- */
   .window {
     position: relative;
     width: min(1180px, 100%);
     aspect-ratio: 16 / 10;
+    max-height: 92vh;
     border-radius: 10px;
     overflow: hidden;
     background: #FD3F92;
@@ -44,6 +74,7 @@
     background: rgba(20,20,20,.55);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+    user-select: none;
   }
   .menubar .brand { font-weight: 600; letter-spacing: .2px; }
   .menubar .spacer { margin-left: auto; opacity: .9; }
@@ -101,6 +132,12 @@
     width: 74px;
     text-align: center;
     text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
     transition: transform .18s ease;
   }
   .icon:hover { transform: translateY(-4px) scale(1.04); }
@@ -119,7 +156,6 @@
     text-shadow: 0 1px 3px rgba(0,0,0,.85);
   }
 
-  /* positions en % de la fenêtre — ajuste librement */
   .i-flag       { top: 27%; left: 21%; }
   .i-gif        { top: 21%; left: 61%; }
   .i-cv         { top: 41%; left: 47%; }
@@ -129,21 +165,141 @@
   .i-instagram  { top: 69%; left: 19%; }
   .i-contact    { top: 75%; left: 59%; }
 
+  /* ---------- Fenêtres modales style macOS ---------- */
+  dialog.mac-window {
+    border: none;
+    padding: 0;
+    width: min(760px, 92vw);
+    max-height: 86vh;
+    border-radius: var(--win-radius);
+    overflow: hidden;
+    background: var(--win-bg);
+    color: var(--text);
+    box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.08);
+    display: flex;
+    flex-direction: column;
+  }
+  dialog.mac-window::backdrop {
+    background: rgba(0,0,0,.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .titlebar {
+    flex: 0 0 auto;
+    height: var(--titlebar-h);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    background: #f6f6f6;
+    border-bottom: 1px solid #e5e5e5;
+    user-select: none;
+  }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .dots i:nth-child(1) { background: var(--dot-red); }
+  .dots i:nth-child(2) { background: var(--dot-yellow); }
+  .dots i:nth-child(3) { background: var(--dot-green); }
+
+  .titlebar .title {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+    color: #333;
+    margin-right: 40px;
+  }
+  .titlebar .close {
+    background: none;
+    border: 0;
+    font-size: 18px;
+    line-height: 1;
+    color: #999;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+  .titlebar .close:hover { color: #333; }
+
+  .win-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 28px 32px 36px;
+  }
+
+  /* contenu type "About me" */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 28px 40px;
+  }
+  .about-grid h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #222;
+  }
+  .about-grid p,
+  .about-grid li {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #333;
+  }
+  .about-grid ul { list-style: none; }
+  .about-grid li + li { margin-top: 14px; }
+  .about-grid em { font-style: italic; }
+
+  /* grille de projets / expérimentations */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 22px 18px;
+    margin-top: 24px;
+  }
+  .project-grid figure {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .project-grid img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #eee;
+    border-radius: 4px;
+    display: block;
+  }
+  .project-grid figcaption {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .win-body video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    background: #000;
+  }
+
   @media (max-width: 720px) {
     .window { aspect-ratio: 3 / 4; }
     .note { width: 150px; font-size: 10px; }
     .icon, .icon img { width: 56px; }
     .icon span { font-size: 10px; }
+    .about-grid { grid-template-columns: 1fr; gap: 18px; }
+    .win-body { padding: 20px 18px 28px; }
   }
 </style>
 </head>
 <body>
 
+  <div id="splash">Super.mystik.corp</div>
+
   <div class="window">
     <div class="menubar">
       <span class="brand">Super.mystik.corp</span>
       <span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Go</span><span>Help</span>
-      <span class="spacer" id="clock">Tuesday December 22  </span>
+      <span class="spacer" id="clock">Tuesday December 22</span>
     </div>
 
     <div class="scene"></div>
@@ -151,66 +307,234 @@
     <div class="note">
       <strong>HELLO</strong>
       I'm happy if you like my aestetik &lt;3
-     BABABABABABABA
-     BABABABABABA
-     BABABABABA
-     BABABABA
-     BABABA
-     BABA
-     BA
     </div>
 
     <div class="avatar"></div>
 
-    <a class="icon i-gif" href="videos/GIFS/turn.tic_tac.mov" target="_blank" rel="noopener">
-      <img src="ordi png1.png" alt=""><span>tic_tac.gif ↗</span>
-    </a>
-    <a class="icon i-flag" href="video/BLENDER/01.mp4" target="_blank" rel="noopener">
-      <img src="image/LOGOS/ordi png1.png" alt=""><span>flag.gif</span>
-    </a>
-    <a class="icon i-cv" href="#" target="_blank" rel="noopener">
-      <img src="image/LOGOS/ordi png1.png" alt=""><span>CV_2053 ↗</span>
-    </a>
-    <a class="icon i-news" href="#" target="_blank" rel="noopener">
-      <img src="image/LOGOS/ordi png1.png" alt=""><span>News</span>
-    </a>
-    <a class="icon i-archive" href="#" target="_blank" rel="noopener">
-      <img src="image/LOGOS/ordi png1.png" alt=""><span>Archive</span>
-    </a>
-    <a class="icon i-projects" href="#" target="_blank" rel="noopener">
-      <img src="image/LOGOS/ordi png1.png" alt=""><span>Projects</span>
-    </a>
-    <a class="icon i-instagram" href="https://www.instagram.com/super.mystik/" target="_blank" rel="noopener">
-      <img src="image/LOGOS/ordi png1.png" alt=""><span>Instagram ↗</span>
-    </a>
-    <a class="icon i-contact" href="mailto:theoaoudiagraphicorp@mail.com">
-      <img src="image/LOGOS/ordi png1.png" alt=""><span>Contact</span>
-    </a>
+    <button class="icon i-gif" data-open="win-gif">
+      <img src="image/LOGOS/ordi png1.png" alt="">
+      <span>tic_tac.gif ↗</span>
+    </button>
+    <button class="icon i-flag" data-open="win-flag">
+      <img src="image/LOGOS/ordi png1.png" alt="">
+      <span>flag.gif</span>
+    </button>
+    <button class="icon i-cv" data-open="win-cv">
+      <img src="image/LOGOS/ordi png1.png" alt="">
+      <span>CV_2053 ↗</span>
+    </button>
+    <button class="icon i-news" data-open="win-news">
+      <img src="image/LOGOS/ordi png1.png" alt="">
+      <span>News</span>
+    </button>
+    <button class="icon i-archive" data-open="win-archive">
+      <img src="image/LOGOS/ordi png1.png" alt="">
+      <span>Archive</span>
+    </button>
+    <button class="icon i-projects" data-open="win-projects">
+      <img src="image/LOGOS/ordi png1.png" alt="">
+      <span>Projects</span>
+    </button>
+    <button class="icon i-instagram" data-open="win-instagram">
+      <img src="image/LOGOS/ordi png1.png" alt="">
+      <span>Instagram ↗</span>
+    </button>
+    <button class="icon i-contact" data-open="win-contact">
+      <img src="image/LOGOS/ordi png1.png" alt="">
+      <span>Contact</span>
+    </button>
   </div>
 
+  <!-- Fenêtre GIF -->
+  <dialog id="win-gif" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">tic_tac.gif</span>
+      <button class="close" aria-label="Fermer">×</button>
+    </div>
+    <div class="win-body">
+      <video src="videos/GIFS/turn.tic_tac.mov" autoplay loop muted playsinline></video>
+    </div>
+  </dialog>
+
+  <!-- Fenêtre Flag -->
+  <dialog id="win-flag" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">flag.gif</span>
+      <button class="close" aria-label="Fermer">×</button>
+    </div>
+    <div class="win-body">
+      <video src="video/BLENDER/01.mp4" autoplay loop muted playsinline></video>
+    </div>
+  </dialog>
+
+  <!-- Fenêtre About / CV -->
+  <dialog id="win-cv" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">About me</span>
+      <button class="close" aria-label="Fermer">×</button>
+    </div>
+    <div class="win-body">
+      <div class="about-grid">
+        <h4>Contact</h4>
+        <p>
+          1 Street Avenue<br>
+          Town, AB, 12345<br>
+          (123) 453-5678<br><br>
+          hello@sample.com<br>
+          @sampleprofile
+        </p>
+
+        <h4>Bio</h4>
+        <p>
+          Cargo® Portfolio is a dolor sit amet, consectetur adipiscing elit.
+          Aliquam fringilla massa massa, sit amet molestie orci suscipit sed.
+          Ut tincidunt eleifend velit sit amet suscipit. Sed a suscipit tortor.
+          Pellentesque vulputate metus a odio sollicitudin pulvinar, in finibus metus.
+          Curabitur vitae odio pretium, volutpat augue efficitur, ullamcorper ante.
+        </p>
+
+        <h4>Awards</h4>
+        <ul>
+          <li><em>Tempus Egestas Nibh Vestibulum</em><br>Facilisis: Ultricies Ornare Ligula<br>2021</li>
+          <li><em>Rhoncus Auctor Ornare</em>; Tincidunt Tristique, Porta Libero<br>2020</li>
+        </ul>
+
+        <h4>Press</h4>
+        <ul>
+          <li><em>'Vestibulum Inceptos Gravida'</em>, Ornare Review, by Tincidunt Nisl<br>2024</li>
+          <li><em>'Ullamcorper Faucibus (Congue) Euismod'</em>; by Ligula Parturient, Bibendum Review Porta Libero<br>2023</li>
+          <li>Dictumst Tristique, Facilisis Magazine, Edition Two, Porta Libero<br>2021</li>
+          <li>Auctor Adipiscing Art Magazine, Porta Libero<br>2020</li>
+          <li>Sollicitudin Ornare Magazine, Porta Libero<br>2020</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Fenêtre News -->
+  <dialog id="win-news" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">News</span>
+      <button class="close" aria-label="Fermer">×</button>
+    </div>
+    <div class="win-body">
+      <div class="about-grid">
+        <h4>Lorem Ipsum Dolor</h4>
+        <p>Vivamus sed sapien<br>March 2047</p>
+        <h4>Praesent bibendum</h4>
+        <p>Praesent bibendum a elit non efficitur. Etiam et velit vitae quam aliquet fermentum. Quisque sit amet nulla dictum, cursus erat a, tempus est. Sed laoreet, magna eget mattis tincidunt.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Fenêtre Archive -->
+  <dialog id="win-archive" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">Archive</span>
+      <button class="close" aria-label="Fermer">×</button>
+    </div>
+    <div class="win-body">
+      <p style="font-size:13px;color:#555;">Archiive — contenu à venir.</p>
+    </div>
+  </dialog>
+
+  <!-- Fenêtre Projects -->
+  <dialog id="win-projects" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">Selected Work</span>
+      <button class="close" aria-label="Fermer">×</button>
+    </div>
+    <div class="win-body">
+      <div class="about-grid">
+        <h4>01 &nbsp;Project Name</h4>
+        <p>Vivamus sed sapien<br><em>March 2047</em></p>
+        <p>Praesent bibendum a elit non efficitur. Etiam et velit vitae quam aliquet fermentum. Quisque sit amet nulla dictum, cursus erat a, tempus est. Sed laoreet, magna eget mattis tincidunt.</p>
+      </div>
+      <div class="project-grid">
+        <figure><img src="image/LOGOS/ordi png1.png" alt=""><figcaption>Image 1</figcaption></figure>
+        <figure><img src="image/LOGOS/ordi png1.png" alt=""><figcaption>Image 2</figcaption></figure>
+        <figure><img src="image/LOGOS/ordi png1.png" alt=""><figcaption>Image 3</figcaption></figure>
+        <figure><img src="image/LOGOS/ordi png1.png" alt=""><figcaption>Image 4</figcaption></figure>
+        <figure><img src="image/LOGOS/ordi png1.png" alt=""><figcaption>Image 5</figcaption></figure>
+        <figure><img src="image/LOGOS/ordi png1.png" alt=""><figcaption>Image 6</figcaption></figure>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Fenêtre Instagram -->
+  <dialog id="win-instagram" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">Instagram</span>
+      <button class="close" aria-label="Fermer">×</button>
+    </div>
+    <div class="win-body">
+      <p style="font-size:13px;">
+        <a href="https://www.instagram.com/super.mystik/" target="_blank" rel="noopener">@super.mystik ↗</a>
+      </p>
+    </div>
+  </dialog>
+
+  <!-- Fenêtre Contact -->
+  <dialog id="win-contact" class="mac-window">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">Contact</span>
+      <button class="close" aria-label="Fermer">×</button>
+    </div>
+    <div class="win-body">
+      <p style="font-size:13px;">
+        <a href="mailto:theoaoudiagraphicorp@mail.com">theoaoudiagraphicorp@mail.com</a>
+      </p>
+    </div>
+  </dialog>
+
 <script>
+/* --- Horloge --- */
 function majHorloge() {
-  const d = new Date();
-  const jours = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  const mois = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-
-  const p = new Intl.DateTimeFormat("en-US", {
+  const fmt = new Intl.DateTimeFormat("en-US", {
     timeZone: "Europe/Paris",
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true
-  }).formatToParts(d);
-
-  const get = t => p.find(x => x.type === t).value;
-  const local = new Date(d.toLocaleString("en-US", { timeZone: "Europe/Paris" }));
-
+    weekday: "long", month: "long", day: "numeric",
+    hour: "numeric", minute: "2-digit", hour12: true
+  });
+  const p = fmt.formatToParts(new Date());
+  const g = t => p.find(x => x.type === t).value;
   document.getElementById("clock").textContent =
-    jours[local.getDay()] + " " + mois[local.getMonth()] + " " + local.getDate() + "  " +
-    get("hour") + ":" + get("minute") + " " + get("dayPeriod");
+    `${g("weekday")} ${g("month")} ${g("day")}  ${g("hour")}:${g("minute")} ${g("dayPeriod")}`;
 }
-
 majHorloge();
 setInterval(majHorloge, 30000);
+
+/* --- Splash en fondu --- */
+window.addEventListener("load", () => {
+  const splash = document.getElementById("splash");
+  setTimeout(() => splash.classList.add("hidden"), 1200);
+});
+
+/* --- Ouverture / fermeture des fenêtres --- */
+document.querySelectorAll("[data-open]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const dlg = document.getElementById(btn.dataset.open);
+    if (dlg) dlg.showModal();
+  });
+});
+
+document.querySelectorAll("dialog .close").forEach(btn => {
+  btn.addEventListener("click", () => btn.closest("dialog").close());
+});
+
+/* clic sur le fond pour fermer */
+document.querySelectorAll("dialog.mac-window").forEach(dlg => {
+  dlg.addEventListener("click", e => {
+    if (e.target === dlg) dlg.close();
+  });
+});
 </script>
 </body>
 </html>
