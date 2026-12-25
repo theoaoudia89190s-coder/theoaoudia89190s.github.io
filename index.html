@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PORTFOLIOO</title>
+<title>PORTFOLIO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --win-bg: #ffffff;
-    --win-radius: 12px;
-    --titlebar-h: 34px;
+    --win-radius: 16px;
+    --titlebar-h: 40px;
     --dot-red: #ff5f57;
     --dot-yellow: #febc2e;
     --dot-green: #28c840;
@@ -32,19 +35,29 @@
     color: var(--text);
   }
 
-  /* ---------- Écran d'accueil (fondu) ---------- */
+  /* ---------- Écran d'accueil (fondu, typo pixel) ---------- */
   #splash {
     position: fixed;
     inset: 0;
     z-index: 100;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 10px;
     background: #111;
     color: #fff;
-    font-size: 28px;
-    letter-spacing: .5px;
+    font-family: "VT323", monospace;
+    font-size: 40px;
+    letter-spacing: 1px;
     transition: opacity .9s ease, visibility .9s ease;
+  }
+  #splash small {
+    font-family: "VT323", monospace;
+    font-size: 16px;
+    letter-spacing: 3px;
+    opacity: .55;
+    text-transform: uppercase;
   }
   #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
@@ -54,7 +67,7 @@
     width: min(1180px, 100%);
     aspect-ratio: 16 / 10;
     max-height: 92vh;
-    border-radius: 10px;
+    border-radius: 12px;
     overflow: hidden;
     background: #FD3F92;
     box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.06);
@@ -165,18 +178,22 @@
   .i-instagram  { top: 69%; left: 19%; }
   .i-contact    { top: 75%; left: 59%; }
 
-  /* ---------- Fenêtres modales style macOS ---------- */
+  /* ---------- Fenêtres modales style macOS récent ---------- */
   dialog.mac-window {
     display: none;
     border: none;
     padding: 0;
-    width: min(760px, 92vw);
+    width: min(780px, 92vw);
     max-height: 86vh;
     border-radius: var(--win-radius);
     overflow: hidden;
     background: var(--win-bg);
     color: var(--text);
-    box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.08);
+    box-shadow:
+      0 40px 100px rgba(0,0,0,.55),
+      0 10px 30px rgba(0,0,0,.25),
+      0 0 0 1px rgba(0,0,0,.10),
+      inset 0 1px 0 rgba(255,255,255,.6);
   }
   dialog.mac-window[open] {
     display: flex;
@@ -184,28 +201,52 @@
     position: fixed;
     inset: 0;
     margin: auto;
+    animation: win-in .22s cubic-bezier(.2,.8,.2,1);
   }
-  dialog.mac-window::backdrop {
-    background: rgba(0,0,0,.45);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-  }
+  @keyframes win-in {
+    from { opacity: 0; transform: scale(.96) translateY(8px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
   }
 
+  dialog.mac-window::backdrop {
+    background: rgba(0,0,0,.35);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  }
+
+  /* tailles variées selon la fenêtre */
+  #win-gif       { width: min(620px, 92vw); }
+  #win-flag      { width: min(860px, 92vw); }
+  #win-cv        { width: min(780px, 92vw); }
+  #win-news      { width: min(560px, 92vw); }
+  #win-archive   { width: min(680px, 92vw); }
+  #win-projects  { width: min(940px, 92vw); }
+  #win-contact   { width: min(420px, 92vw); }
+
+  /* barre de titre translucide type macOS */
   .titlebar {
     flex: 0 0 auto;
     height: var(--titlebar-h);
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 0 12px;
-    background: #f6f6f6;
-    border-bottom: 1px solid #e5e5e5;
+    padding: 0 14px;
+    background: rgba(246,246,246,.72);
+    backdrop-filter: blur(24px) saturate(1.6);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    border-bottom: 1px solid rgba(0,0,0,.08);
     user-select: none;
   }
-  .dots { display: flex; gap: 7px; }
-  .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
-  .dots i:nth-child(1) { background: var(--dot-red); }
+  .dots { display: flex; gap: 8px; }
+  .dots i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: block;
+    box-shadow: inset 0 0 0 .5px rgba(0,0,0,.15);
+  }
+  .dots i:nth-child(1) { background: var(--dot-red); cursor: pointer; }
+  .dots:hover i { filter: brightness(.92); }
   .dots i:nth-child(2) { background: var(--dot-yellow); }
   .dots i:nth-child(3) { background: var(--dot-green); }
 
@@ -213,24 +254,16 @@
     flex: 1;
     text-align: center;
     font-size: 13px;
+    font-weight: 500;
     color: #333;
-    margin-right: 40px;
+    margin-right: 44px;
   }
-  .titlebar .close {
-    background: none;
-    border: 0;
-    font-size: 18px;
-    line-height: 1;
-    color: #999;
-    cursor: pointer;
-    padding: 0 4px;
-  }
-  .titlebar .close:hover { color: #333; }
 
   .win-body {
     flex: 1 1 auto;
     overflow-y: auto;
     padding: 28px 32px 36px;
+    background: #fff;
   }
 
   /* contenu type "About me" */
@@ -271,7 +304,7 @@
     aspect-ratio: 4 / 3;
     object-fit: cover;
     background: #eee;
-    border-radius: 4px;
+    border-radius: 6px;
     display: block;
   }
   .project-grid figcaption {
@@ -284,7 +317,7 @@
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 6px;
+    border-radius: 8px;
     background: #000;
   }
 
@@ -300,7 +333,7 @@
 </head>
 <body>
 
-  <div id="splash">Super.mystik.corp</div>
+  <div id="splash">Super.mystik.corp<small>loading…</small></div>
 
   <div class="window">
     <div class="menubar">
@@ -342,10 +375,10 @@
       <img src="image/LOGOS/ordi png1.png" alt="">
       <span>Projects</span>
     </button>
-    <button class="icon i-instagram" data-open="win-instagram">
+    <a class="icon i-instagram" href="https://www.instagram.com/super.mystik/" target="_blank" rel="noopener">
       <img src="image/LOGOS/ordi png1.png" alt="">
       <span>Instagram ↗</span>
-    </button>
+    </a>
     <button class="icon i-contact" data-open="win-contact">
       <img src="image/LOGOS/ordi png1.png" alt="">
       <span>Contact</span>
@@ -357,7 +390,6 @@
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">tic_tac.gif</span>
-      <button class="close" aria-label="Fermer">×</button>
     </div>
     <div class="win-body">
       <video src="videos/GIFS/turn.tic_tac.mov" autoplay loop muted playsinline></video>
@@ -369,7 +401,6 @@
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">flag.gif</span>
-      <button class="close" aria-label="Fermer">×</button>
     </div>
     <div class="win-body">
       <video src="video/BLENDER/01.mp4" autoplay loop muted playsinline></video>
@@ -381,7 +412,6 @@
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">About me</span>
-      <button class="close" aria-label="Fermer">×</button>
     </div>
     <div class="win-body">
       <div class="about-grid">
@@ -426,7 +456,6 @@
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">News</span>
-      <button class="close" aria-label="Fermer">×</button>
     </div>
     <div class="win-body">
       <div class="about-grid">
@@ -443,7 +472,6 @@
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">Archive</span>
-      <button class="close" aria-label="Fermer">×</button>
     </div>
     <div class="win-body">
       <p style="font-size:13px;color:#555;">Archiive — contenu à venir.</p>
@@ -455,7 +483,6 @@
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">Selected Work</span>
-      <button class="close" aria-label="Fermer">×</button>
     </div>
     <div class="win-body">
       <div class="about-grid">
@@ -474,26 +501,11 @@
     </div>
   </dialog>
 
-  <!-- Fenêtre Instagram -->
-  <dialog id="win-instagram" class="mac-window">
-    <div class="titlebar">
-      <span class="dots"><i></i><i></i><i></i></span>
-      <span class="title">Instagram</span>
-      <button class="close" aria-label="Fermer">×</button>
-    </div>
-    <div class="win-body">
-      <p style="font-size:13px;">
-        <a href="https://www.instagram.com/super.mystik/" target="_blank" rel="noopener">@super.mystik ↗</a>
-      </p>
-    </div>
-  </dialog>
-
   <!-- Fenêtre Contact -->
   <dialog id="win-contact" class="mac-window">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">Contact</span>
-      <button class="close" aria-label="Fermer">×</button>
     </div>
     <div class="win-body">
       <p style="font-size:13px;">
@@ -532,15 +544,14 @@ document.querySelectorAll("[data-open]").forEach(btn => {
   });
 });
 
-document.querySelectorAll("dialog .close").forEach(btn => {
-  btn.addEventListener("click", () => btn.closest("dialog").close());
-});
-
 /* clic sur le fond pour fermer */
 document.querySelectorAll("dialog.mac-window").forEach(dlg => {
   dlg.addEventListener("click", e => {
     if (e.target === dlg) dlg.close();
   });
+  /* la pastille rouge ferme la fenêtre */
+  const red = dlg.querySelector(".dots i");
+  if (red) red.addEventListener("click", () => dlg.close());
 });
 </script>
 </body>
