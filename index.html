@@ -62,15 +62,18 @@
   #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
   /* ---------- Fenêtre principale ---------- */
-  .window {
-    position: relative;
-    width: min(1180px, 100%);
-    aspect-ratio: 16 / 10;
-    max-height: 92vh;
-    border-radius: 12px;
-    overflow: hidden;
-    background: <img> src="image/BACKGROUND/windows_xpAEC.jpg"<img>;
-    box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.06);
+ .window {
+  position: relative;
+  width: min(1180px, 100%);
+  aspect-ratio: 16 / 10;
+  max-height: 92vh;
+  border-radius: 12px;
+  overflow: hidden;
+  background-image: url("image/BACKGROUND/windows_xpAEC.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.06);
   }
 
   .menubar {
