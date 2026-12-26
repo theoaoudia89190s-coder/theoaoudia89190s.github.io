@@ -9,20 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+- { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --win-bg: rgba(255, 255, 255, 0.88);
-    --win-surface: #f5f5f7;
-    --win-radius: 14px;
-    --titlebar-h: 42px;
+    --win-bg: #ffffff;
+    --win-radius: 16px;
+    --titlebar-h: 40px;
     --dot-red: #ff5f57;
     --dot-yellow: #febc2e;
     --dot-green: #28c840;
-    --accent: #007aff;
-    --text: #1d1d1f;
-    --muted: #6e6e73;
-    --hairline: rgba(0, 0, 0, 0.1);
+    --text: #1b1b1b;
+    --muted: #6b6b6b;
   }
 
   html, body { height: 100%; }
@@ -32,17 +29,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    background:
-      radial-gradient(circle at 20% 15%, rgba(0, 122, 255, 0.14), transparent 45%),
-      radial-gradient(circle at 85% 80%, rgba(255, 95, 87, 0.12), transparent 45%),
-      #141416;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    padding: 24px;
+    background: #1C1C1C;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     color: var(--text);
   }
 
-  /* ---------- Écran d'accueil ---------- */
+  /* ---------- Écran d'accueil (fondu, typo pixel) ---------- */
   #splash {
     position: fixed;
     inset: 0;
@@ -52,14 +46,15 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: #0e0e10;
+    background: #111;
     color: #fff;
     font-family: "VT323", monospace;
     font-size: 40px;
     letter-spacing: 1px;
-    transition: opacity .85s ease, visibility .85s ease;
+    transition: opacity .9s ease, visibility .9s ease;
   }
   #splash small {
+    font-family: "VT323", monospace;
     font-size: 16px;
     letter-spacing: 3px;
     opacity: .55;
@@ -67,61 +62,39 @@
   }
   #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
-  /* ---------- Bureau / Fenêtre principale ---------- */
+  /* ---------- Fenêtre principale ---------- */
   .window {
     position: relative;
     width: min(1180px, 100%);
     aspect-ratio: 16 / 10;
     max-height: 92vh;
-    border-radius: 16px;
+    border-radius: 12px;
     overflow: hidden;
     background-image: url("images/BACKGROUND/windows_xpAEC.png");
     background-size: cover;
     background-position: center;
-    box-shadow:
-      0 35px 90px rgba(0, 0, 0, .7),
-      0 0 0 1px rgba(255, 255, 255, .14),
-      inset 0 1px 0 rgba(255, 255, 255, .25);
+    background-repeat: no-repeat;
+    box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.06);
   }
 
-  /* ---------- Barre de menus macOS ---------- */
   .menubar {
     position: absolute;
     inset: 0 0 auto 0;
-    z-index: 20;
-    height: 28px;
+    z-index: 5;
+    height: 26px;
     display: flex;
     align-items: center;
-    gap: 4px;
-    padding: 0 12px;
-    font-size: 12.5px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, .94);
-    background: rgba(28, 28, 32, .48);
-    backdrop-filter: blur(22px) saturate(180%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
-    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    gap: 18px;
+    padding: 0 14px;
+    font-size: 12px;
+    color: #f2f2f2;
+    background: rgba(20,20,20,.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     user-select: none;
   }
-  .menubar .brand {
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 5px;
-    letter-spacing: .1px;
-  }
-  .menubar span:not(.spacer) {
-    padding: 2px 8px;
-    border-radius: 5px;
-    transition: background .12s ease;
-  }
-  .menubar span:not(.spacer):hover {
-    background: rgba(255, 255, 255, .16);
-  }
-  .menubar .spacer {
-    margin-left: auto;
-    font-variant-numeric: tabular-nums;
-    opacity: .95;
-  }
+  .menubar .brand { font-weight: 600; letter-spacing: .2px; }
+  .menubar .spacer { margin-left: auto; opacity: .9; }
 
   /* ---------- Scène ---------- */
   .scene {
@@ -135,81 +108,69 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(0,0,0,.16), rgba(0,0,0,.04) 45%, rgba(0,0,0,.26));
+    background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.05) 40%, rgba(0,0,0,.22));
   }
 
   /* ---------- Post-it ---------- */
   .note {
     position: absolute;
     z-index: 3;
-    top: 10%;
-    left: 6%;
-    width: 215px;
+    top: 11%;
+    left: 7%;
+    width: 210px;
     padding: 14px 16px;
-    background: linear-gradient(180deg, #fff58a, #fce858);
-    color: #1d1d1f;
-    font-size: 11.5px;
+    background: #fdf06a;
+    color: #1b1b1b;
+    font-size: 11px;
     line-height: 1.5;
-    border-radius: 4px;
-    box-shadow: 0 10px 24px rgba(0,0,0,.28);
-    transform: rotate(-0.8deg);
+    box-shadow: 0 6px 18px rgba(0,0,0,.28);
+    transform: rotate(-0.6deg);
   }
-  .note strong { display: block; font-weight: 700; letter-spacing: .5px; margin-bottom: 6px; }
+  .note strong { display: block; font-weight: 700; letter-spacing: .4px; margin-bottom: 6px; }
 
   /* ---------- Avatar ---------- */
   .avatar {
     position: absolute;
     z-index: 3;
-    top: 5.5%;
-    right: 3.5%;
+    top: 4%;
+    right: 4%;
     width: 78px;
     height: 78px;
     border-radius: 50%;
     background: #cfe4f7 url("images/LOGOS/cri.jpg") center/cover no-repeat;
-    border: 2px solid rgba(255, 255, 255, .75);
-    box-shadow: 0 8px 20px rgba(0,0,0,.35);
+    box-shadow: 0 4px 14px rgba(0,0,0,.35);
   }
 
-  /* ---------- Icônes bureau ---------- */
+  /* ---------- Icônes ---------- */
   .icon {
     position: absolute;
     z-index: 3;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 86px;
+    display: block;
+    width: 82px;
+    text-align: center;
     text-decoration: none;
     background: none;
     border: 0;
-    padding: 4px;
-    border-radius: 8px;
+    padding: 0;
     cursor: pointer;
     font: inherit;
     color: inherit;
-    transition: transform .16s ease, background .16s ease;
+    transition: transform .18s ease;
   }
-  .icon:hover { transform: translateY(-3px); }
-  .icon.is-selected { background: rgba(0, 122, 255, .36); outline: 1px solid rgba(255,255,255,.35); }
+  .icon:hover { transform: translateY(-4px) scale(1.04); }
 
   .icon img {
     display: block;
-    width: 74px;
+    width: 82px;
     height: auto;
-    filter: drop-shadow(0 6px 12px rgba(0,0,0,.38));
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,.35));
   }
   .icon span {
-    display: inline-block;
-    margin-top: -2px;
-    padding: 1px 6px;
-    border-radius: 4px;
+    display: block;
+    margin-top: -6px;
     font-size: 11px;
-    font-weight: 500;
     color: #fff;
     text-shadow: 0 1px 3px rgba(0,0,0,.85);
-  }
-  .icon.is-selected span {
-    background: var(--accent);
-    text-shadow: none;
   }
 
   .i-flag       { top: 27%; left: 21%; }
@@ -222,59 +183,7 @@
   .i-contact    { top: 75%; left: 59%; }
   .i-gallery    { top: 83%; left: 86%; }
 
-  /* ---------- Dock macOS ---------- */
-  .dock-wrap {
-    position: absolute;
-    left: 50%;
-    bottom: 12px;
-    transform: translateX(-50%);
-    z-index: 15;
-    pointer-events: none;
-  }
-  .dock {
-    pointer-events: auto;
-    display: flex;
-    align-items: flex-end;
-    gap: 8px;
-    padding: 7px 12px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, .22);
-    backdrop-filter: blur(22px) saturate(175%);
-    -webkit-backdrop-filter: blur(22px) saturate(175%);
-    border: 1px solid rgba(255, 255, 255, .28);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, .38);
-  }
-  .dock-item {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: none;
-    border: 0;
-    cursor: pointer;
-    padding: 0;
-    transition: transform .18s cubic-bezier(.2, .9, .3, 1);
-  }
-  .dock-item:hover { transform: translateY(-8px) scale(1.16); }
-  .dock-item img {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
-    filter: drop-shadow(0 4px 8px rgba(0,0,0,.3));
-  }
-  .dock-item::after {
-    content: "";
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .85);
-    margin-top: 3px;
-    opacity: 0;
-    transition: opacity .15s ease;
-  }
-  .dock-item.is-open::after { opacity: 1; }
-
-  /* ---------- Fenêtres modales style macOS ---------- */
+  /* ---------- Fenêtres modales style macOS récent ---------- */
   dialog.mac-window {
     display: none;
     border: none;
@@ -284,13 +193,12 @@
     border-radius: var(--win-radius);
     overflow: hidden;
     background: var(--win-bg);
-    backdrop-filter: blur(30px) saturate(180%);
-    -webkit-backdrop-filter: blur(30px) saturate(180%);
     color: var(--text);
     box-shadow:
-      0 36px 90px rgba(0,0,0,.55),
-      0 0 0 1px rgba(255,255,255,.35),
-      inset 0 1px 0 rgba(255,255,255,.7);
+      0 40px 100px rgba(0,0,0,.55),
+      0 10px 30px rgba(0,0,0,.25),
+      0 0 0 1px rgba(0,0,0,.10),
+      inset 0 1px 0 rgba(255,255,255,.6);
   }
   dialog.mac-window[open] {
     display: flex;
@@ -298,23 +206,20 @@
     position: fixed;
     inset: 0;
     margin: auto;
-    animation: win-in .2s cubic-bezier(.2,.85,.25,1);
+    animation: win-in .22s cubic-bezier(.2,.8,.2,1);
   }
   @keyframes win-in {
     from { opacity: 0; transform: scale(.96) translateY(8px); }
     to   { opacity: 1; transform: scale(1) translateY(0); }
   }
-  dialog.mac-window.is-maximized {
-    width: min(1120px, 96vw) !important;
-    max-height: 92vh !important;
-  }
 
   dialog.mac-window::backdrop {
-    background: rgba(0, 0, 0, .28);
-    backdrop-filter: blur(6px) saturate(1.2);
-    -webkit-backdrop-filter: blur(6px) saturate(1.2);
+    background: rgba(0,0,0,.35);
+    backdrop-filter: blur(0px) saturate(1.2);
+    -webkit-backdrop-filter: blur(0px) saturate(1.2);
   }
 
+  /* tailles variées selon la fenêtre */
   #win-gif          { width: min(620px, 92vw); }
   #win-flag         { width: min(860px, 92vw); }
   #win-cv           { width: min(780px, 92vw); }
@@ -325,7 +230,7 @@
   #win-contact      { width: min(420px, 92vw); }
   #win-gallery      { width: min(620px, 92vw); }
 
-  /* Barre de titre macOS */
+  /* barre de titre translucide type macOS */
   .titlebar {
     flex: 0 0 auto;
     height: var(--titlebar-h);
@@ -333,139 +238,130 @@
     align-items: center;
     gap: 10px;
     padding: 0 14px;
-    background: rgba(242, 242, 247, .78);
-    border-bottom: 1px solid var(--hairline);
+    background: rgba(246,246,246,.72);
+    backdrop-filter: blur(24px) saturate(1.6);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    border-bottom: 1px solid rgba(0,0,0,.08);
     user-select: none;
   }
   .dots { display: flex; gap: 8px; }
-  .dots button {
-    position: relative;
-    width: 12.5px;
-    height: 12.5px;
+  .dots i {
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
-    border: 0;
-    padding: 0;
-    cursor: pointer;
-    box-shadow: inset 0 0 0 .6px rgba(0,0,0,.18);
-    display: grid;
-    place-items: center;
-    font-size: 9px;
-    line-height: 1;
-    font-weight: 700;
-    color: rgba(0, 0, 0, .65);
+    display: block;
+    box-shadow: inset 0 0 0 .5px rgba(0,0,0,.15);
   }
-  .dots .dot-close { background: var(--dot-red); }
-  .dots .dot-min   { background: var(--dot-yellow); }
-  .dots .dot-max   { background: var(--dot-green); }
-  .dots button span { opacity: 0; transition: opacity .12s ease; }
-  .dots:hover button span { opacity: 1; }
-
-  .win-nav {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    margin-left: 6px;
-  }
-  .win-nav button {
-    border: 1px solid var(--hairline);
-    background: rgba(255,255,255,.7);
-    color: var(--text);
-    border-radius: 6px;
-    padding: 3px 9px;
-    font-size: 12px;
-    cursor: pointer;
-  }
-  .win-nav button:hover { background: #fff; }
+  .dots i:nth-child(1) { background: var(--dot-red); cursor: pointer; transition: background .15s ease; }
+  .dots i:nth-child(1):hover { background: #d93b34; }
+  .dots i:nth-child(2) { background: var(--dot-yellow); }
+  .dots i:nth-child(3) { background: var(--dot-green); }
 
   .titlebar .title {
     flex: 1;
     text-align: center;
     font-size: 13px;
-    font-weight: 600;
-    color: #2c2c2e;
-    margin-right: 54px;
+    font-weight: 500;
+    color: #333;
+    margin-right: 44px;
   }
 
   .win-body {
     flex: 1 1 auto;
     overflow-y: auto;
     padding: 28px 32px 36px;
-    background: #ffffff;
+    background: #1C1C1C;
   }
 
-  /* Contenu About / CV */
+  /* contenu type "About me" */
   .about-grid {
     display: grid;
     grid-template-columns: 180px 1fr;
-    gap: 24px 36px;
+    gap: 28px 40px;
   }
-  .about-grid h4 { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .about-grid h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #222;
+  }
   .about-grid p,
-  .about-grid li { font-size: 13.5px; line-height: 1.55; color: var(--text); }
-  .about-grid a { color: var(--accent); text-decoration: none; }
-  .about-grid a:hover { text-decoration: underline; }
+  .about-grid li {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #333;
+  }
   .about-grid ul { list-style: none; }
-  .about-grid li + li { margin-top: 12px; }
+  .about-grid li + li { margin-top: 14px; }
+  .about-grid em { font-style: italic; }
 
-  /* Grille projets */
+  /* grille de projets / expérimentations */
   .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 22px 18px;
     margin-top: 24px;
   }
-  .project-grid figure { display: flex; flex-direction: column; gap: 8px; }
+  .project-grid figure {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
   .project-grid img {
     width: 100%;
     height: auto;
     object-fit: contain;
-    background: var(--win-surface);
-    border-radius: 8px;
-    border: 1px solid var(--hairline);
+    background: #eee;
+    border-radius: 6px;
     display: block;
+  
   }
+  .project-grid figcaption {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* cartes cliquables de la liste de projets */
   .proj-card {
     display: flex;
     flex-direction: column;
     gap: 8px;
     background: none;
     border: 0;
-    padding: 6px;
-    border-radius: 10px;
+    padding: 0;
     cursor: pointer;
     font: inherit;
     color: inherit;
     text-align: center;
-    transition: transform .16s ease, background .16s ease;
+    transition: transform .18s ease;
   }
-  .proj-card:hover { transform: translateY(-3px); background: var(--win-surface); }
-  .proj-card img {
+  .proj-card:hover { transform: translateY(-4px); }
+   .proj-card img {
     width: 100%;
     height: auto;
     object-fit: contain;
-    border-radius: 8px;
-    border: 1px solid var(--hairline);
-    background: var(--win-surface);
+    border-radius: 6px;
+    background: #eee;
     display: block;
+  
   }
-  .proj-card span { font-size: 12px; font-weight: 500; color: var(--text); }
+  .proj-card span { font-size: 11px; color: var(--muted); }
 
   .win-body video {
     display: block;
     width: 100%;
-    height: auto;
-    border-radius: 8px;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
     background: #000;
   }
 
   @media (max-width: 720px) {
     .window { aspect-ratio: 3 / 4; }
-    .dock-wrap { bottom: 8px; }
-    .dock-item img { width: 32px; height: 32px; }
     .note { width: 150px; font-size: 10px; }
-    .icon, .icon img { width: 58px; }
+    .icon, .icon img { width: 56px; }
     .icon span { font-size: 10px; }
-    .about-grid { grid-template-columns: 1fr; gap: 14px; }
+    .about-grid { grid-template-columns: 1fr; gap: 18px; }
     .win-body { padding: 20px 18px 28px; }
   }
 </style>
@@ -476,7 +372,7 @@
 
   <div class="window">
     <div class="menubar">
-      <span class="brand"> Finder</span>
+      <span class="brand">Super.mystik.no_corp</span>
       <span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Go</span><span>Help</span>
       <span class="spacer" id="clock">Tuesday December 22</span>
     </div>
@@ -485,8 +381,8 @@
 
     <div class="note">
       <strong>HELLO</strong>
-      Thanks for being where first //.// <br>
-      I will be happy if you like this style as well ! &lt;3
+     Thanks for being where first //.// <br>
+     I will be happy if you like this style as well ! &lt;3
     </div>
 
     <div class="avatar"></div>
@@ -527,36 +423,12 @@
       <img src="images/LOGOS/pxl_gallery.png" alt="">
       <span>Gallery ↗</span>
     </button>
-
-    <div class="dock-wrap">
-      <nav class="dock" aria-label="Dock">
-        <button class="dock-item" data-open="win-projects-list" title="Projects">
-          <img src="images/LOGOS/plx_trombone.png" alt="">
-        </button>
-        <button class="dock-item" data-open="win-cv" title="CV / About">
-          <img src="images/LOGOS/pxl_ordi.png" alt="">
-        </button>
-        <button class="dock-item" data-open="win-gallery" title="Gallery">
-          <img src="images/LOGOS/pxl_gallery.png" alt="">
-        </button>
-        <button class="dock-item" data-open="win-archive" title="Archive">
-          <img src="images/LOGOS/plx_boite.png" alt="">
-        </button>
-        <button class="dock-item" data-open="win-contact" title="Contact">
-          <img src="images/LOGOS/pxl_tel.png" alt="">
-        </button>
-      </nav>
-    </div>
   </div>
 
-  <!-- Fenêtres -->
+  <!-- Fenêtre GIF -->
   <dialog id="win-gif" class="mac-window">
     <div class="titlebar">
-      <div class="dots">
-        <button class="dot-close" aria-label="Fermer"><span>×</span></button>
-        <button class="dot-min" aria-label="Réduire"><span>−</span></button>
-        <button class="dot-max" aria-label="Agrandir"><span>+</span></button>
-      </div>
+      <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">tic_tac.gif</span>
     </div>
     <div class="win-body">
@@ -564,27 +436,21 @@
     </div>
   </dialog>
 
+  <!-- Fenêtre Flag -->
   <dialog id="win-flag" class="mac-window">
     <div class="titlebar">
-      <div class="dots">
-        <button class="dot-close" aria-label="Fermer"><span>×</span></button>
-        <button class="dot-min" aria-label="Réduire"><span>−</span></button>
-        <button class="dot-max" aria-label="Agrandir"><span>+</span></button>
-      </div>
+      <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">SSS.bld</span>
     </div>
     <div class="win-body">
-      <video src="video/BLENDER/01.mp4" controls autoplay muted loop playsinline></video>
+      <video src="video/BLENDER/01.mp4" controls autoplay muted loop playsinline style="width:300px"></video>
     </div>
   </dialog>
 
+  <!-- Fenêtre Gallery -->
   <dialog id="win-gallery" class="mac-window">
     <div class="titlebar">
-      <div class="dots">
-        <button class="dot-close" aria-label="Fermer"><span>×</span></button>
-        <button class="dot-min" aria-label="Réduire"><span>−</span></button>
-        <button class="dot-max" aria-label="Agrandir"><span>+</span></button>
-      </div>
+      <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">Gallery</span>
     </div>
     <div class="win-body">
@@ -592,13 +458,10 @@
     </div>
   </dialog>
 
+  <!-- Fenêtre About / CV -->
   <dialog id="win-cv" class="mac-window">
     <div class="titlebar">
-      <div class="dots">
-        <button class="dot-close" aria-label="Fermer"><span>×</span></button>
-        <button class="dot-min" aria-label="Réduire"><span>−</span></button>
-        <button class="dot-max" aria-label="Agrandir"><span>+</span></button>
-      </div>
+      <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">About me</span>
     </div>
     <div class="win-body">
@@ -621,7 +484,7 @@
           Curabitur vitae odio pretium, volutpat augue efficitur, ullamcorper ante.
         </p>
 
-        <h4>Educational credentials</h4>
+        <h4>Educational credentials </h4>
         <ul>
           <li><em>Tempus Egestas Nibh Vestibulum</em><br>Facilisis: Ultricies Ornare Ligula<br>2026</li>
           <li><em>Rhoncus Auctor Ornare</em>; Tincidunt Tristique, Porta Libero<br>2028</li>
@@ -639,13 +502,10 @@
     </div>
   </dialog>
 
+  <!-- Fenêtre News -->
   <dialog id="win-news" class="mac-window">
     <div class="titlebar">
-      <div class="dots">
-        <button class="dot-close" aria-label="Fermer"><span>×</span></button>
-        <button class="dot-min" aria-label="Réduire"><span>−</span></button>
-        <button class="dot-max" aria-label="Agrandir"><span>+</span></button>
-      </div>
+      <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">News</span>
     </div>
     <div class="win-body">
@@ -658,84 +518,78 @@
     </div>
   </dialog>
 
+  <!-- Fenêtre Archive -->
   <dialog id="win-archive" class="mac-window">
     <div class="titlebar">
-      <div class="dots">
-        <button class="dot-close" aria-label="Fermer"><span>×</span></button>
-        <button class="dot-min" aria-label="Réduire"><span>−</span></button>
-        <button class="dot-max" aria-label="Agrandir"><span>+</span></button>
-      </div>
+      <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">Archive</span>
     </div>
     <div class="win-body">
-      <p style="font-size:13.5px;color:var(--muted);">Archive — contenu à venir.</p>
+      <p style="font-size:13px;color:#555;">Archiive — contenu à venir.</p>
     </div>
   </dialog>
 
+  <!-- Fenêtre liste des projets -->
   <dialog id="win-projects-list" class="mac-window">
     <div class="titlebar">
-      <div class="dots">
-        <button class="dot-close" aria-label="Fermer"><span>×</span></button>
-        <button class="dot-min" aria-label="Réduire"><span>−</span></button>
-        <button class="dot-max" aria-label="Agrandir"><span>+</span></button>
-      </div>
-      <span class="title">Projects</span>
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">Project</span>
     </div>
     <div class="win-body">
       <div class="project-grid" id="proj-grid"></div>
     </div>
   </dialog>
 
+  <!-- Fenêtre détail projet (remplie par le JS) -->
   <dialog id="win-projects" class="mac-window">
     <div class="titlebar">
-      <div class="dots">
-        <button class="dot-close" aria-label="Fermer"><span>×</span></button>
-        <button class="dot-min" aria-label="Réduire"><span>−</span></button>
-        <button class="dot-max" aria-label="Agrandir"><span>+</span></button>
-      </div>
-      <div class="win-nav">
-        <button type="button" id="proj-back">‹ Projects</button>
-      </div>
+      <span class="dots"><i></i><i></i><i></i></span>
       <span class="title" id="proj-title">Graphism</span>
     </div>
     <div class="win-body" id="proj-body"></div>
   </dialog>
 
+  <!-- Fenêtre Contact -->
   <dialog id="win-contact" class="mac-window">
     <div class="titlebar">
-      <div class="dots">
-        <button class="dot-close" aria-label="Fermer"><span>×</span></button>
-        <button class="dot-min" aria-label="Réduire"><span>−</span></button>
-        <button class="dot-max" aria-label="Agrandir"><span>+</span></button>
-      </div>
+      <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">Contact</span>
     </div>
     <div class="win-body">
-      <p style="font-size:13.5px;">
+      <p style="font-size:13px;">
         <a href="mailto:theoaoudiagraphicorp@gmail.com">theoaoudiagraphicorp@gmail.com</a>
       </p>
     </div>
   </dialog>
 
 <script>
+/* --- Horloge --- */
 function majHorloge() {
   const fmt = new Intl.DateTimeFormat("en-US", {
     timeZone: "Europe/Paris",
-    weekday: "short", month: "short", day: "numeric",
+    weekday: "long", month: "long", day: "numeric",
     hour: "numeric", minute: "2-digit", hour12: true
   });
   const p = fmt.formatToParts(new Date());
-  const g = t => p.find(x => x.type === t)?.value || "";
+  const g = t => p.find(x => x.type === t).value;
   document.getElementById("clock").textContent =
     `${g("weekday")} ${g("month")} ${g("day")}  ${g("hour")}:${g("minute")} ${g("dayPeriod")}`;
 }
 majHorloge();
 setInterval(majHorloge, 1000);
 
-const hideSplash = () => document.getElementById("splash")?.classList.add("hidden");
-document.addEventListener("DOMContentLoaded", () => setTimeout(hideSplash, 1100));
-setTimeout(hideSplash, 3500);
+/* --- Splash en fondu --- */
+document.addEventListener("DOMContentLoaded", () => {
+  const splash = document.getElementById("splash");
+  setTimeout(() => splash.classList.add("hidden"), 1200);
+});
 
+/* filet de sécurité : le splash disparaît quoi qu'il arrive */
+setTimeout(() => {
+  document.getElementById("splash").classList.add("hidden");
+}, 4000);
+
+/* --- Données des projets --- */
 const PROJECTS = {
   1: {
     title: "SCK",
@@ -757,28 +611,38 @@ const PROJECTS = {
     title: "SUPERHERO",
     date: "2024",
     desc: "Quisque sit amet nulla dictum, cursus erat a, tempus est. Sed laoreet, magna eget mattis tincidunt.",
-    images: ["images/LOGOS/ordi png1.png"]
+    images: [
+      "images/LOGOS/ordi png1.png",
+      "images/LOGOS/ordi png1.png"
+    ]
   },
   3: {
     title: "OPEN DOORS",
     date: "2025",
     desc: "Sed laoreet, magna eget mattis tincidunt. Praesent bibendum a elit non efficitur.",
-    images: ["images/LOGOS/ordi png1.png"]
+    images: [
+      "images/LOGOS/ordi png1.png"
+    ]
   },
   4: {
     title: "FUSE 1",
     date: "2023",
     desc: "Sed laoreet, magna eget mattis tincidunt. Praesent bibendum a elit non efficitur.",
-    images: ["images/GRAPHISM/FUSE/FUSE1.jpg"]
+    images: [
+      "images/GRAPHISM/FUSE/FUSE1.jpg"
+    ]
   },
   5: {
     title: "POINTYPHIQUE",
     date: "2023",
     desc: "Sed laoreet, magna eget mattis tincidunt. Praesent bibendum a elit non efficitur.",
-    images: ["images/LOGOS/ordi png1.png"]
+    images: [
+      "images/LOGOS/ordi png1.png"
+    ]
   }
 };
 
+/* --- Construction de la grille de projets --- */
 const grid = document.getElementById("proj-grid");
 Object.entries(PROJECTS).forEach(([id, p]) => {
   const btn = document.createElement("button");
@@ -788,28 +652,15 @@ Object.entries(PROJECTS).forEach(([id, p]) => {
   grid.appendChild(btn);
 });
 
-const dockItems = [...document.querySelectorAll(".dock-item")];
-const syncDock = () => {
-  dockItems.forEach(item => {
-    const dlg = document.getElementById(item.dataset.open);
-    item.classList.toggle("is-open", Boolean(dlg?.open));
-  });
-};
-
+/* --- Ouverture des fenêtres --- */
 document.querySelectorAll("[data-open]").forEach(btn => {
   btn.addEventListener("click", () => {
-    if (btn.classList.contains("icon")) {
-      document.querySelectorAll(".icon.is-selected").forEach(el => el.classList.remove("is-selected"));
-      btn.classList.add("is-selected");
-    }
     const dlg = document.getElementById(btn.dataset.open);
-    if (dlg && !dlg.open) {
-      dlg.showModal();
-      syncDock();
-    }
+    if (dlg) dlg.showModal();
   });
 });
 
+/* --- Clic sur une carte projet : ouvre le détail --- */
 const projList = document.getElementById("win-projects-list");
 const projDetail = document.getElementById("win-projects");
 const projTitle = document.getElementById("proj-title");
@@ -833,23 +684,15 @@ grid.addEventListener("click", e => {
   `;
   projList.close();
   projDetail.showModal();
-  syncDock();
 });
 
-document.getElementById("proj-back")?.addEventListener("click", () => {
-  projDetail.close();
-  projList.showModal();
-  syncDock();
-});
-
+/* --- Fermeture au clic sur le fond + pastille rouge --- */
 document.querySelectorAll("dialog.mac-window").forEach(dlg => {
   dlg.addEventListener("click", e => {
-    if (e.target === dlg) { dlg.close(); syncDock(); }
+    if (e.target === dlg) dlg.close();
   });
-  dlg.addEventListener("close", syncDock);
-  dlg.querySelector(".dot-close")?.addEventListener("click", () => { dlg.close(); syncDock(); });
-  dlg.querySelector(".dot-min")?.addEventListener("click", () => { dlg.close(); syncDock(); });
-  dlg.querySelector(".dot-max")?.addEventListener("click", () => dlg.classList.toggle("is-maximized"));
+  const red = dlg.querySelector(".dots i");
+  if (red) red.addEventListener("click", () => dlg.close());
 });
 </script>
 </body>
