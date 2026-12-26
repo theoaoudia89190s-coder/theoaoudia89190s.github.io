@@ -336,13 +336,14 @@
     transition: transform .18s ease;
   }
   .proj-card:hover { transform: translateY(-4px); }
-  .proj-card img {
+   .proj-card img {
     width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
     border-radius: 6px;
     background: #eee;
     display: block;
+  
   }
   .proj-card span { font-size: 11px; color: var(--muted); }
 
