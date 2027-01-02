@@ -1874,6 +1874,12 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+/* le deck prend toute la ligne */
+#win-projects .proj-headline .proj-deck,
+#win-projects .proj-deck { max-width: none !important; }
+
+/* le lead de cinéma aussi */
+#win-projects .proj-cinema .pb-lead { max-width: none; }
 
 </style>
 </head>
@@ -2864,7 +2870,10 @@
         /* ================= Projets ================= */
     const PROJECTS = [
       {
-        id: "p1", year:"2026", city:"NEVERS",author: "super.mystik",  layout: "cinema",
+        id: "p1", author: "super.mystik",
+                  year: "2026",
+                  city: "NEVERS",
+                  layout: "cinema",
         img: "filmsuede_obsession_logo.webp",
         fr:"Obsession", en:"Obsession",
       
@@ -2877,7 +2886,10 @@
         ]
       },
       {
-        id: "p2", year:"2025", city:"BJORKO (AALAND), SUEDE, FINLANDE", author: "SIMKA & super.mystik",layout: "plates",
+        id: "p2", author: "SIMKA & super.mystik",
+                  year: "2025",
+                  city:"BJORKO (AALAND), SUEDE, FINLANDE", 
+       layout: "plates",
         img: "SIMKA_kussikussi_logo.webp",
         fr: "Playground", en: "Playground",
      
@@ -2901,7 +2913,9 @@
         ]
       },
       {
-        id: "p3", year:"2026", city:"NEVERS", author: "DSAA1 (2026-2028) & super.mystik · DIRECTIRCE ARTISTIQUE : MAYUKO MEYER",layout: "split",
+        id: "p3", author: "DSAA1 (2026-2028) & super.mystik · DIRECTIRCE ARTISTIQUE : MAYUKO MEYER",
+                  year: "2026",
+                  city:"NEVERS", layout: "split",
         img: "festivaldesirdesirs_logo.webp",
           fr: "Désir... désirs", en:"",
        
@@ -2915,7 +2929,10 @@
         ]
       },
       {
-        id: "p4", year:"2026", city:"NEVERS", author:"supermystik",layout:"launch",
+        id: "p4", author: "super.mystik",
+                  year: "2026",
+                  city:"NEVERS", 
+       layout:"launch",
         img: "jeuserieux_ecoute_logo.webp",
          fr: "Serious game", en:"",
        
@@ -2929,7 +2946,10 @@
         ]
       },
       {
-        id: "p5", year:"2024", city:"NEVERS", author:"ALBAN-PAUL VALMARY & super.mystik", layout: "spread",
+        id: "p5", author:"ALBAN-PAUL VALMARY & super.mystik",
+                  year: "2024",
+                  city:"NEVERS",  
+       layout: "spread",
         img: "workshop_voiles_logo.webp",
         fr: "Voiles de gabarres", en:"",
         
@@ -2999,7 +3019,7 @@
       });
     }
 
-      function openProject(p) {
+    function openProject(p) {
   const body = document.getElementById("proj-body");
   const title = document.getElementById("proj-title");
   if (title) title.textContent = p[lang];
@@ -3009,12 +3029,13 @@
   const L = lang === "fr" ? "fr" : "en";
   const wrap = pEl("div", "proj-layout proj-page proj-" + (p.layout || "cinema"));
 
-  /* --- Barre façon PARADE --- */
+  /* --- Barre façon PARADE : 3 infos, personnalisables par projet --- */
   const strip = pEl("div", "proj-strip");
   strip.appendChild(pEl("span", null, (p.author || "Super.mystik") + (p.kicker ? p.kicker[L] : "")));
-strip.appendChild(pEl("span", null, p.year || I18N[lang]["proj.year"]));
-strip.appendChild(pEl("span", null, p.city ? p.city[L] : I18N[lang]["proj.city"]));
-
+  strip.appendChild(pEl("span", null, p.year || I18N[lang]["proj.year"]));
+  strip.appendChild(pEl("span", null,
+    p.city ? (typeof p.city === "object" ? p.city[L] : p.city) : I18N[lang]["proj.city"]
+  ));
   wrap.appendChild(strip);
 
   /* --- Titre + deck, alignés sur le texte --- */
@@ -3032,13 +3053,14 @@ strip.appendChild(pEl("span", null, p.city ? p.city[L] : I18N[lang]["proj.city"]
   const fhead = pEl("div", "proj-feature-head");
   const htext = pEl("div");
   if (p.kicker) htext.appendChild(pEl("p", "proj-kicker", p.kicker[L]));
-  htext.appendChild(pEl("p", "proj-h", p[L]));
+  // plus de proj-h : le titre n'est plus répété en petit
   fhead.appendChild(htext);
   feat.appendChild(fhead);
 
   (p.blocks || []).forEach(function (b) {
     if (b.type === "text") {
-      feat.appendChild(pEl("p", "pb pb-text pb-" + (b.role || "body"), b[L]));
+      const txt = b[L];
+      if (txt) feat.appendChild(pEl("p", "pb pb-text pb-" + (b.role || "body"), txt));
     } else if (b.type === "image") {
       const fig = pEl("figure", "pb pb-image");
       const im = pEl("img");
@@ -3076,45 +3098,41 @@ strip.appendChild(pEl("span", null, p.city ? p.city[L] : I18N[lang]["proj.city"]
   wrap.appendChild(feat);
 
   /* --- Colophon --- */
-const colo = pEl("div", "proj-colophon");
-colo.appendChild(pEl("span", null, (p[L] || "").toUpperCase() + " · " + (p.year || "2026")));
-colo.appendChild(pEl("span", null, p.author || "Super.mystik"));
-wrap.appendChild(colo);
-
+  const colo = pEl("div", "proj-colophon");
+  colo.appendChild(pEl("span", null, (p[L] || "").toUpperCase() + " · " + (p.year || "2026")));
+  colo.appendChild(pEl("span", null, p.author || "Super.mystik"));
+  wrap.appendChild(colo);
 
   body.appendChild(wrap);
 
-  openWin("win-projects");
-
   /* --- Mosaïque par groupes d'images consécutives (plates / spread) --- */
-if (p.layout === "plates" || p.layout === "spread") {
-  const kids = Array.from(feat.children);
-  let group = [];
+  if (p.layout === "plates" || p.layout === "spread") {
+    const kids = Array.from(feat.children);
+    let group = [];
 
-  const flush = function () {
-    if (!group.length) return;
-    const grid = pEl("div", "project-grid mosaic");
-    group[0].before(grid);
-    group.forEach(function (f) { grid.appendChild(f); });
-    let tries = 0;
-    (function wait() {
-      if (grid.clientWidth > 0 || tries++ > 120) { layoutMosaic(grid); return; }
-      requestAnimationFrame(wait);
-    })();
-    group = [];
-  };
+    const flush = function () {
+      if (!group.length) return;
+      const grid = pEl("div", "project-grid mosaic");
+      group[0].before(grid);
+      group.forEach(function (f) { grid.appendChild(f); });
+      group = [];
+      const tries = { n: 0 };
+      (function wait() {
+        if (grid.clientWidth > 0 || tries.n++ > 120) { layoutMosaic(grid); return; }
+        requestAnimationFrame(wait);
+      })();
+    };
 
-  kids.forEach(function (el) {
-    if (el.classList.contains("pb-image")) {
-      group.push(el);
-    } else {
-      flush();
-    }
-  });
-  flush();
+    kids.forEach(function (el) {
+      if (el.classList.contains("pb-image")) group.push(el);
+      else flush();
+    });
+    flush();
+  }
+
+  openWin("win-projects");
 }
 
-}
 
 
     /* ================= Galerie : clic sur une photo ================= */
